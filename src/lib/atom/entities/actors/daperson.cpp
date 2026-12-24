@@ -9553,6 +9553,9 @@ void DaPerson::FinishSpawn(const AuPoint& loc)
 		// Not on a ship so I am at a planet, most likely.
 		if(g_Au.m_LogMessages & LOG_Spawn)
 			qDebug() << "DaPerson::FinishSpawn" << Id() << Name() << "not aboard a ship";
+		const DaWorld* planet = FindParentPlanetInEnv();
+		if(planet)
+			t *= AuPoint(0,0,1).GetAlignmentTransform(-planet->GravityDir(loc));	// Up is away from the planet, not along its axis.
 		t.Translate(0,0,CGHeightStanding());					// Move me up to the floor/terrain surface.
 		Stand();
 		pose = AuPose::Stand;
